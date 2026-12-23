@@ -18,6 +18,7 @@ footer{text-align:center;border-top:1px solid #29304b;padding:25px;color:#a5abc6
 @media(max-width:600px){nav{justify-content:flex-start}.logo{width:100%}.hero{padding:20px}}
 </style></head><body>
 <header><nav><div class="logo">✦ ASTRA <span>RP</span></div>
+<button class="sound-toggle" id="soundBtn" onclick="toggleSound()">🔊 Ses: Açık</button>
 <button class="active" data-tab="home">Ana Sayfa</button><button data-tab="purpose">Alan Amacı</button>
 <button data-tab="rules">Kurallar</button><button data-tab="chars">Karakterler</button>
 <button data-tab="team">Yönetim</button><button data-tab="mods">Modlar</button>
@@ -30,14 +31,73 @@ footer{text-align:center;border-top:1px solid #29304b;padding:25px;color:#a5abc6
 <h2>Evrenimize hoş geldin</h2><div class="grid"><div class="card"><h3>Özgün Hikâyeler</h3><p>Kendi karakterinle evrene katıl.</p></div><div class="card"><h3>Özel Sistem</h3><p>Karakter talepleri kurucularca değerlendirilir.</p></div><div class="card"><h3>Topluluk</h3><p>Saygılı ve keyifli bir RP ortamı.</p></div></div></section>
 <section class="page" id="purpose"><h2>✦ Minecraft Roleplay Alanı ✦</h2><div class="card"><div class="tag">ALANIN AMACI</div><p>Minecraft içerisinde kendi oluşturduğunuz özel karakterler veya farklı evrenlerden alınmış karakterlerle, özel sistemler kullanılarak gerçekleştirilen bir Roleplay (RP) alanıdır.</p></div><div class="grid"><div class="card"><h3>🎮 Minecraft 1.12.2</h3><p>Sürüm</p></div><div class="card"><h3>🌌 Özel Sistemli Minecraft RP</h3><p>Alan Türü</p></div></div></section>
 <section class="page" id="rules"><h2>📜 Kurallar</h2><div class="card"><ol><li>RP içerisinde herkese karşı saygılı olun.</li><li>RP deneyimini bozacak davranışlarda bulunmayın.</li><li>Karakterinizin rolüne ve evrenin işleyişine uygun hareket edin.</li><li>Diğer oyuncuların deneyimine saygı gösterin.</li><li>RP yapılarına zarar vermek kesinlikle yasaktır.</li></ol></div></section>
-<section class="page" id="chars"><h2>🎭 Starter Age Arc — Karakterler</h2><h3>ALLIANCE</h3><div class="grid"><div class="card"><h3>William Afton</h3><p>william</p></div><div class="card"><h3>Swaqz951</h3><p>swaqz · @Swaqz951</p></div><div class="card"><h3>Binny951 🔒</h3><p>binny951 · Kilitli</p></div><div class="card"><h3>Krylet</h3><p>krylet</p></div></div><h3>VILLAINS</h3><div class="grid"><div class="card"><h3>Coming Soon...</h3></div><div class="card"><h3>Codeman 🔒</h3><p>codeman · Kilitli</p></div><div class="card"><h3>Lady</h3><p>lady</p></div><div class="card"><h3>Trmc</h3><p>trmc</p></div></div><h3>ANTI HEROS</h3><div class="grid"><div class="card"><h3>Rip_BinosBey</h3><p>rip_binosbey · @Binny951</p></div><div class="card"><h3>Meguna</h3><p>meguna · Coming Soon...</p></div></div></section>
+<section class="page" id="chars"><h2>🎭 Starter Age Arc — Karakter Dosyaları</h2>
+<p>Evrenin karakterlerini ve mevcut durumlarını keşfet.</p>
+<style>
+.faction{margin:28px 0}.faction-title{display:flex;align-items:center;gap:12px;margin:0 0 15px;font-size:23px}
+.faction-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#7761c8,transparent)}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.profile{position:relative;overflow:hidden;border:1px solid #303754;border-radius:18px;background:linear-gradient(145deg,#191e35,#0b0e1a);padding:19px;transition:.25s}
+.profile:hover{transform:translateY(-6px);border-color:#9b78ff;box-shadow:0 16px 35px #7d58ff20}
+.profile-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.avatar{width:64px;height:64px;flex:0 0 64px;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:950;color:#fff;background:linear-gradient(135deg,#9b78ff,#4059a8);border:1px solid #a99aff66;box-shadow:inset 0 0 18px #fff2}
+.avatar.villain{background:linear-gradient(135deg,#ed5d7a,#58203e)}.avatar.anti{background:linear-gradient(135deg,#51c9db,#24427e)}
+.profile h3{margin:0 0 5px;font-size:18px}.handle{font-size:12px;color:#9da6c8}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:850;letter-spacing:.5px;background:#172b30;color:#6ce7f5;border:1px solid #24515a}
+.status.locked{background:#30202a;color:#ff9eae;border-color:#603342}.status.soon{background:#2c263b;color:#c5aaff;border-color:#4e416e}
+.profile-foot{border-top:1px solid #29304b;padding-top:12px;margin-top:14px;color:#9da6c8;font-size:12px}
+.faction.alliance .faction-title{color:#8edbff}.faction.villains .faction-title{color:#ff91ad}.faction.anti .faction-title{color:#c4a4ff}
+</style>
+<div class="faction alliance"><h3 class="faction-title">✦ ALLIANCE <span class="tag">4 KARAKTER</span></h3><div class="roster">
+<div class="profile"><div class="profile-top"><div class="avatar">WA</div><div><h3>William Afton</h3><div class="handle">@william</div></div></div><span class="status">● Aktif listede</span><div class="profile-foot">Starter Age Arc · Alliance</div></div>
+<div class="profile"><div class="profile-top"><div class="avatar">S</div><div><h3>Swaqz951</h3><div class="handle">@swaqz</div></div></div><span class="status">● Oyuncu: @Swaqz951</span><div class="profile-foot">Starter Age Arc · Alliance</div></div>
+<div class="profile"><div class="profile-top"><div class="avatar">B</div><div><h3>Binny951</h3><div class="handle">@binny951</div></div></div><span class="status locked">🔒 Kilitli</span><div class="profile-foot">Starter Age Arc · Alliance</div></div>
+<div class="profile"><div class="profile-top"><div class="avatar">K</div><div><h3>Krylet</h3><div class="handle">@krylet</div></div></div><span class="status">● Karakter listesinde</span><div class="profile-foot">Starter Age Arc · Alliance</div></div>
+</div></div>
+<div class="faction villains"><h3 class="faction-title">☠ VILLAINS <span class="tag">4 KARAKTER</span></h3><div class="roster">
+<div class="profile"><div class="profile-top"><div class="avatar villain">?</div><div><h3>Gizemli Karakter</h3><div class="handle">Yakında açıklanacak</div></div></div><span class="status soon">✦ Coming Soon</span><div class="profile-foot">Starter Age Arc · Villains</div></div>
+<div class="profile"><div class="profile-top"><div class="avatar villain">C</div><div><h3>Codeman</h3><div class="handle">@codeman</div></div></div><span class="status locked">🔒 Kilitli</span><div class="profile-foot">Starter Age Arc · Villains</div></div>
+<div class="profile"><div class="profile-top"><div class="avatar villain">L</div><div><h3>Lady</h3><div class="handle">@lady</div></div></div><span class="status">● Karakter listesinde</span><div class="profile-foot">Starter Age Arc · Villains</div></div>
+<div class="profile"><div class="profile-top"><div class="avatar villain">T</div><div><h3>Trmc</h3><div class="handle">@trmc</div></div></div><span class="status">● Karakter listesinde</span><div class="profile-foot">Starter Age Arc · Villains</div></div>
+</div></div>
+<div class="faction anti"><h3 class="faction-title">⚔ ANTI HEROS <span class="tag">2 KARAKTER</span></h3><div class="roster">
+<div class="profile"><div class="profile-top"><div class="avatar anti">RB</div><div><h3>Rip_BinosBey</h3><div class="handle">@rip_binosbey</div></div></div><span class="status">● Oyuncu: @Binny951</span><div class="profile-foot">Starter Age Arc · Anti Heros</div></div>
+<div class="profile"><div class="profile-top"><div class="avatar anti">M</div><div><h3>Meguna</h3><div class="handle">@meguna</div></div></div><span class="status soon">✦ Coming Soon</span><div class="profile-foot">Starter Age Arc · Anti Heros</div></div>
+</div></div>
+<div class="card"><h3>Karakterin burada mı olmalı?</h3><p>Özel karakter ve sistem talepleri için kurucularla Discord üzerinden iletişime geç.</p><a class="btn primary" href="https://discord.gg/FHEFSabvAF" target="_blank">Discord'a Ulaş ↗</a></div>
+</section>
 <section class="page" id="team"><h2>👑 Alan Yönetimi</h2><div class="grid"><div class="card"><h3>@MC RP Manager</h3><p>Alan yöneticisi</p></div><div class="card"><h3>@Binny951</h3></div><div class="card"><h3>@Swaqz951</h3></div><div class="card"><h3>@Rip_TheBrine</h3></div><div class="card"><h3>???</h3><p>Yönetim ekibi</p></div></div><div class="card"><h3>Özel Karakter Desteği</h3><p>Kendi özel karakterinizi oluşturmak veya karakterinize özel güçler ekletmek için kurucularla iletişime geçebilirsiniz.</p><p><b>Önemli:</b> Özel karakter ve sistem talepleriyle yalnızca kurucular ilgilenebilir.</p></div></section>
 <section class="page" id="mods"><h2>🛠 Mod Paketimiz</h2><div class="card"><h3>Astra RP Mods · Forge 1.12.2</h3><p>Roleplay alanında oynamak için mod paketini indir.</p><a class="btn primary" href="https://dosya.co/vm8hrbas0c5x/AstraRPMods.zip.html" target="_blank">📥 Modları İndir ↗</a></div></section>
 <section class="page" id="server"><h2>🎮 RP Sunucumuz</h2><div class="grid"><div class="card"><div class="tag">SUNUCU IP</div><div class="ip" id="ip">starstudiorp.funserver.top</div><button onclick="copyip()">IP'yi Kopyala</button></div><div class="card"><h3>Forge 1.12.2</h3><p>Minecraft Sürümü</p></div><div class="card"><h3>Astra RP Mods</h3><p>Modlar sekmesinden indir.</p></div></div></section>
 <section class="page" id="discord"><h2>💬 Astra RP Discord</h2><div class="card"><h3>Discord sunucumuza katıl!</h3><p>Daha fazla bilgi, duyuru ve karakter detayları için topluluğumuza gel.</p><a class="btn primary" href="https://discord.gg/FHEFSabvAF" target="_blank">Discord'a Katıl ↗</a></div></section>
 </main><footer>✦ ASTRA RP · Minecraft Roleplay · Forge 1.12.2 ✦</footer>
 <script>
-function tab(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));scrollTo(0,0)}
+let soundOn=true, audioCtx=null, currentTab='home';
+function playTone(kind='click'){
+ if(!soundOn)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const notes=kind==='switch'?[520,760,980]:kind==='hover'?[620]:[740,940];
+  notes.forEach((freq,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(freq,audioCtx.currentTime+i*.055);
+   gain.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.055);
+   gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+i*.055+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.055+.11);
+   osc.connect(gain);gain.connect(audioCtx.destination);osc.start(audioCtx.currentTime+i*.055);osc.stop(audioCtx.currentTime+i*.055+.12);
+  });
+ }catch(e){}
+}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'🔊 Ses: Açık':'🔇 Ses: Kapalı';if(soundOn)playTone('click')}
+function tab(id){
+ if(id===currentTab)return;
+ const old=document.getElementById(currentTab),next=document.getElementById(id);
+ if(old){old.classList.remove('active');old.classList.add('leaving');setTimeout(()=>old.classList.remove('leaving'),190)}
+ next.classList.remove('active');void next.offsetWidth;next.classList.add('active');
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+ currentTab=id;playTone('switch');window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
+document.querySelectorAll('button,.btn').forEach(x=>x.addEventListener('click',()=>playTone('click')));
 function copyip(){let x=document.getElementById('ip').innerText;if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>alert('IP kopyalandı!'));else prompt('Sunucu IP:',x)}
 </script></body></html>
